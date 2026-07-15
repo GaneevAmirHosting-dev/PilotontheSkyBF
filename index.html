@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Категории</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* ===== ГЛОБАЛЬНЫЙ СКРОЛЛБАР (ТЕМНЫЙ) ===== */
+        *::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        *::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0b0e1a 0%, #1a1f2f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 1200px;
+            min-height: 90vh;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        /* ============================================
+           ВСЕ СТРАНИЦЫ ПО УМОЛЧАНИЮ СКРЫТЫ
+           ============================================ */
+        .page {
+            display: none !important;
+        }
+
+        .page.active {
+            display: block !important;
+        }
+
+        /* ===== ГЛАВНАЯ ===== */
+        .home-page {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .home-page.active {
+            display: flex !important;
+        }
+
+        .home-page h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -2px;
+        }
+
+        .home-page .subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .btn-category {
+            flex: 1;
+            min-width: 220px;
+            height: 260px;
+            padding: 24px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .btn-category::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            border-radius: 20px;
+        }
+
+        .btn-category:hover::before {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-category i {
+            font-size: 2.4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-category span {
+            position: relative;
+            z-index: 1;
+            font-size: 1.4rem;
+        }
+
+        .btn-category:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-category[data-category="0"] {
+            background-image: url('image.png');
+        }
+
+        .btn-category[data-category="1"] {
+            background-image: url('image11.png');
+        }
+
+        .btn-category[data-category="2"] {
+            background-image: url('image15.png');
+        }
+
+        .btn-category:nth-child(1):hover {
+            border-color: #34d399;
+        }
+
+        .btn-category:nth-child(2):hover {
+            border-color: #60a5fa;
+        }
+
+        .btn-category:nth-child(3):hover {
+            border-color: #c458ff;
+        }
+
+        /* ============================================
+           СТРАНИЦЫ КАТЕГОРИЙ
+           ============================================ */
+        .category-page {
+            width: 100%;
+        }
+
+        .category-page.active {
+            display: block !important;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 32px;
+            width: 100%;
+        }
+
+        .category-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .category-header h2 i {
+            font-size: 2rem;
+        }
+
+        .btn-back {
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(-4px);
+        }
+
+        /* ============================================
+           СЛАЙДЕР КАРТИНОК
+           ============================================ */
+        .image-slider-section {
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .image-slider-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .swiper {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.2);
+            width: 100%;
+        }
+
+        .swiper-slide {
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .swiper-slide .slide-badge {
+            position: absolute;
+            bottom: 25px;
+            left: 30px;
+            z-index: 10;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 24px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #fff !important;
+            background: rgba(0, 0, 0, 0.3);
+            width: 44px !important;
+            height: 44px !important;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 18px !important;
+        }
+
+        .swiper-pagination-bullet {
+            background: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #fff !important;
+        }
+
+        /* ============================================
+           ТЕКСТОВЫЙ БЛОК С ЦВЕТНЫМИ БУКВАМИ
+           ============================================ */
+        .text-section {
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .text-section-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .text-scroll-wrapper {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 35px;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .text-scroll-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .text-scroll-wrapper::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .text-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+        }
+
+        .text-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .text-content {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .text-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .text-content p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 100%;
+            white-space: pre-line;
+        }
+
+        /* ===== ЦВЕТА ДЛЯ БУКВ ===== */
+        .highlight-z {
+            color: #ff4444;
+            font-weight: 700;
+        }
+
+        .highlight-x {
+            color: #44ff88;
+            font-weight: 700;
+        }
+
+        .highlight-c {
+            color: #44bbff;
+            font-weight: 700;
+        }
+
+        .highlight-f {
+            color: #ff8844;
+            font-weight: 700;
+        }
+
+        .highlight-cooldown {
+            color: #d5b551;
+            font-weight: 700;
+        }
+        .highlight-frag {
+            color: #cf85df;
+            font-weight: 700;
+        }
+        .highlight-part-bestiard {
+            color: #fe0504;
+            font-weight: 700;
+        }
+        .highlight-passive-ef {
+            background-color: #02797e;
+            font-weight: 700;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .app {
+                padding: 20px;
+                border-radius: 28px;
+                min-height: 80vh;
+            }
+
+            .home-page h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-category {
+                min-width: unset;
+                width: 100%;
+                height: 180px;
+            }
+
+            .btn-category i {
+                font-size: 2rem;
+            }
+
+            .btn-category span {
+                font-size: 1.2rem;
+            }
+
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .category-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .text-scroll-wrapper {
+                padding: 20px;
+                min-height: 160px;
+                max-height: 240px;
+            }
+
+            .text-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .text-content p {
+                font-size: 0.95rem;
+            }
+
+            .swiper-button-next,
+            .swiper-button-prev {
+                width: 36px !important;
+                height: 36px !important;
+            }
+
+            .swiper-button-next::after,
+            .swiper-button-prev::after {
+                font-size: 14px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app {
+                padding: 14px;
+                border-radius: 20px;
+            }
+
+            .btn-category {
+                height: 140px;
+            }
+
+            .btn-category i {
+                font-size: 1.6rem;
+            }
+
+            .btn-category span {
+                font-size: 1rem;
+            }
+
+            .text-scroll-wrapper {
+                padding: 16px;
+                min-height: 140px;
+                max-height: 200px;
+            }
+
+            .text-content h2 {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+
+            .text-content p {
+                font-size: 0.85rem;
+                line-height: 1.7;
+            }
+
+            .btn-back {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+
+            .swiper-button-next,
+            .swiper-button-prev {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ====== ГЛАВНАЯ СТРАНИЦА ====== -->
+        <div id="homePage" class="page home-page active">
+            <h1>Добро пожаловеть!
+            </h1>
+            <p class="subtitle">Победители конкурса : </p>
+            <div class="btn-group">
+                <button class="btn-category" data-category="0">
+                    <span>Chimera</span>
+                </button>
+                <button class="btn-category" data-category="1">
+                    <span>Forest</span>
+                </button>
+                <button class="btn-category" data-category="2">
+                    <span>Program</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====== СТРАНИЦЫ КАТЕГОРИЙ ====== -->
+        <div id="categoryPage" class="page category-page">
+
+            <!-- ХЕДЕР -->
+            <div class="category-header">
+                <h2 id="categoryTitle"><i class="fas fa-tag"></i> Категория</h2>
+                <button class="btn-back" id="backHomeBtn">
+                    <i class="fas fa-arrow-left"></i> На главную
+                </button>
+            </div>
+
+            <!-- СЛАЙДЕР -->
+            <div class="image-slider-section">
+                <div class="image-slider-label">
+                    <i class="fas fa-image"></i> Галерея
+                </div>
+                <div class="swiper" id="imageSwiper">
+                    <div class="swiper-wrapper" id="swiperWrapper">
+                        <!-- Слайды вставляются JS -->
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <!-- ТЕКСТ -->
+            <div class="text-section">
+                <div class="text-section-label">
+                    <i class="fas fa-align-left"></i> Описание
+                </div>
+                <div class="text-scroll-wrapper" id="textScrollContainer">
+                    <div class="text-content" id="textContent">
+                        <!-- Текст вставляется JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== БИБЛИОТЕКИ ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+    </script>
+
+    <script>
+        // ============================================
+        //  ДАННЫЕ С ТЭГАМИ ПРЯМО В ТЕКСТЕ!!!
+        // ============================================
+        const categories = [{
+            name: 'Chimera',
+            slides: [{
+                image: 'image1.png',
+                badge: 'Chimera',
+                text: `<b>Система шкалы трансформации</b> :
+        Сегментированная шкала появляется над способностями, показывая накопленную энергию.
+        Число рядом с ней показывает, сколько полных шкал заряжено(максимум — 3).
+        <b>Как заряжать шкалу</b>
+        Шкала заполняется при успешном попадании определёнными способностями: 
+        <span class="highlight-z">Z</span> → Даёт ½ шкалы(нужно попасть хотя бы по одному противнику; попадание по нескольким врагам не даёт дополнительного заряда).
+        <span class="highlight-x">X(Counter)</span> → Даёт 1 полную шкалу при успешной активации(если контратака попала по противнику).
+        <span class="highlight-c">C(Third Head)</span> → Даёт 1 полную шкалу, когда используется последняя голова(нужно попасть хотя бы по одному врагу; попадание по нескольким не даёт дополнительного заряда).
+        <span class="highlight-f">F(Tap – Grab)</span> → Даёт ½ шкалы, если захват успешно сработал(нужно попасть хотя бы по одному врагу).
+        Промахнувшиеся способности не дают заряд.
+        <b>Как расходуется шкала</b>
+        <span class="highlight-z">Z</span>, <span class="highlight-x">X</span>, <span class="highlight-c">C</span>(улучшенные способности трансформации) расходуют 1 полную шкалу каждая.
+        V(полная трансформация) требует 3 полные шкалы(максимальный заряд).
+        Игроку необходимо выбирать между расходом отдельных полных шкал на усиленные способности или сохранением всех трёх шкал для полной трансформации.`
+            }, {
+                image: 'image2.png',
+                badge: 'Chimera',
+                text: `<b>Z</b>:
+Пользователь устремляется в воздух, используя мифическую энергию, стремительно бросаясь вперёд на высокой скорости.
+Враги, попавшие под рывок, пронзаются рогами. Одновременно можно пронзить и нести до трёх целей.
+В конце атаки пользователь выпускает концентрированный энергетический луч, который отбрасывает пронзённых врагов вперёд в направлении, куда смотрит камера, нанося высокий урон и отправляя их в полёт.
+<span class="highlight-cooldown">Перезарядка: 15 секунд.</span>
+<b>Пассивный эффект Z</b>:
+После использования способности Z пользователя окутывает багровая аура, которая визуально показывает, что последней была использована именно эта способность.
+Пока эффект активен, урон ближнего боя увеличивается на 8%.
+<span class="highlight-cooldown">Эффект длится 3 секунды, после чего исчезает.</span>`
+            }, {
+                image: 'image3.png',
+                badge: 'Chimera',
+                text: `<b>Z (Удержание)</b>
+Удерживайте Z в течение 1 секунды, чтобы потратить 1 полную шкалу и войти в трансформацию на 8 секунд.
+Даёт:
++25% к скорости передвижения.
++15% к защите.
+Усиленную M1.
+Во время трансформации все способности, кроме Z, становятся недоступны.
+<span class="highlight-cooldown">После окончания трансформации начинается перезарядка (20 секунд).</span>
+<b>M1</b>
+Использует двойной топор, выпуская дальнобойные красные энергетические волны, наносящие умеренный урон.
+Максимум 3 удара за одну серию.
+<span class="highlight-cooldown">Перезарядка серии — 1,5 секунды.</span>
+Каждый удар уменьшает оставшееся время трансформации на <span class="highlight-cooldown">0,7 секунды</span>.
+<b>Z (Повторное применение)</b>
+Совершает рывок вперёд с двойным топором, пронзая до 3 врагов, после чего выпускает лазер, который отбрасывает их, нанося высокий урон.
+После использования способности (независимо от того, попала она или нет) трансформация завершается.
+<b>Стоимость улучшения</b>
+<span class="highlight-part-bestiard">1 × Осколок Бестиарда</span>
+<span class="highlight-frag">₣ 5500</span>`
+            }, {
+                image: 'image4.png',
+                badge: 'Chimera',
+                text: `Эта способность имеет два варианта активации:
+Tap (нажатие)
+Hold (удержание)
+<b>F (Tap)</b>
+Появляются пернатые крылья, и пользователь стремительно бросается вперёд. Если атака попадает, он хватает цель когтями на ногах.
+После захвата пользователь с силой вбивает противника в землю.
+<b>Эффект после захвата зависит от активной ауры</b>:
+<span class="highlight-z">Crimson Aura</span>: увеличивает длительность эффекта с 3 до 10 секунд и повышает получаемый целью урон.
+<span class="highlight-x">Green Aura</span>: превращает противника в камень после окончания захвата.
+<span class="highlight-c">Blue Aura</span>: накладывает эффект горения, наносящий урон с течением времени.
+Если во время использования никакая аура не активна и захват успешно сработал, вместо этого пользователь получает жёлтую ауру мобильности на 5 секунд.
+<span class="highlight-cooldown">Перезарядка: 18 секунд.</span>
+<b>Пассивный эффект F (Tap)</b>
+Эта пассивная способность срабатывает только, если способность F (Tap) попадает по цели, пока никакая другая аура не активна.
+<span class="highlight-cooldown">При успешном попадании пользователь получает жёлтую ауру на 5 секунд, которая:
+увеличивает скорость передвижения на 20%;
+увеличивает дальность рывка;
+повышает высоту прыжка.</span>
+Пассивный эффект не может сработать, если уже активна <span class="highlight-z">Crimson</span>, <span class="highlight-x">Green</span> или <span class="highlight-c">Blue</span> аура.
+<b>F (Hold)</b>
+При удержании F пользователь расправляет свои пернатые крылья и взмывает в воздух.
+При активации под пользователем создаётся мощный порыв ветра, который подбрасывает его вверх.
+Этот поток воздуха отталкивает ближайших противников и наносит небольшой урон.
+После первоначального взлёта пользователь переходит в режим управляемого полёта.
+<span class="highlight-cooldown">Перезарядка: 10 секунд.</span>`
+            }, {
+                image: 'image5.png',
+                badge: 'Chimera',
+                text: `<b>Эта способность имеет два режима</b>:
+<span class="highlight-x">Counter Mode</span>
+<span class="highlight-z">Offensive Mode</span>
+<span class="highlight-x">X (Counter)</span>
+При нажатии X пользователь начинает светиться зелёным, показывая, что активирован <span class="highlight-x">Counter Mode</span> на 0,5 секунды.
+Контратака срабатывает только против атак ближнего боя.
+Если противник атакует пользователя в течение этого окна, проигрывается короткая анимация: появляются змеи и впрыскивают яд в нападающего.
+Атакующий не оглушается. Вместо этого он получает мощный эффект отравления, который наносит значительный урон с течением времени.
+Кроме того, цель испытывает тошноту, вызывающую визуальные искажения и небольшую нестабильность передвижения на короткое время.
+Если за время действия контратаки никто не атакует пользователя, способность автоматически переключается в <span class="highlight-z">Offensive Mode</span>.
+<span class="highlight-cooldown">Перезарядка: 32 секунды.</span>
+<b>Пассивный эффект</b> X (<span class="highlight-x">Counter</span>)
+Если Counter Mode успешно срабатывает, пользователя окружает зелёная аура, которая высасывает жизненную силу из врага.
+Пользователь восстанавливает 10% от максимального запаса здоровья в течение 4 секунд.
+Лечение происходит постепенно, а не мгновенно.
+Эффект немедленно прекращается, если активируется другой пассивный эффект плода.
+<b>X</b> (<span class="highlight-z">Offensive</span>)
+После активации над головой пользователя появляется значок глаза, а вокруг создаются две зоны:
+внутренняя зона;
+внешняя зона.
+Во время действия режима пользователь может свободно передвигаться, но не может атаковать, пока действует Outer Zone (3 секунды).
+Inner Zone
+Действует 6 секунд, каждую секунду наносит небольшой урон и кратковременно (0,5 секунды) накладывает окаменение каждые 7 срабатываний.
+Outer Zone
+Действует 3 секунды и заставляет противников избегать взгляда на пользователя или значок глаза.
+Если противник продолжает держать пользователя в поле зрения, он окаменевает.
+Эффект снимается, если противник отвернёт камеру.
+<span class="highlight-cooldown">Перезарядка: 20 секунд</span>.`
+            }, {
+                image: 'image6.png',
+                badge: 'Chimera',
+                text: `<b>X (Удержание)</b>
+Удержание X в течение 1 секунды расходует 1 полную шкалу и активирует форму самоокаменения на 10 секунд.
+Пользователь покрывает себя каменной бронёй Медузы, получая:
++55% к защите
+−35% к скорости передвижения
+Количество воздушных прыжков уменьшается до 6
+Во время трансформации пользователь может использовать все атаки, кроме X.
+После окончания 10 секунд начинается <span class="highlight-cooldown">32-секундная</span> перезарядка.
+Трансформацию можно досрочно отменить спустя 3 секунды, повторно нажав X. При этом также запускается <span class="highlight-cooldown">32-секундная</span> перезарядка.
+Пассивные ауры, получаемые от других атак, не суммируются с каменной бронёй.
+(Во время действия каменной брони ауры не активируются.)
+Стоимость улучшения
+<span class="highlight-x">1 × Камень Оракула</span>
+<span class="highlight-frag">₣ 6000</span>`
+            }, {
+                image: 'image7.png',
+                badge: 'Chimera',
+                text: `Эту способность можно использовать три раза подряд, призывая по одной спектральной голове гончей за каждую активацию.
+<span class="highlight-cooldown">Каждая голова имеет перезарядку 6 секунд перед следующим использованием.
+После применения третьей головы начинается общая перезарядка 22 секунды.</span>
+<b>C (Первая голова)</b>
+Стремительно бросается вперёд на средней дистанции, кусает врага перед собой, после чего удерживает цель и взрывается спектральным пламенем.
+<b>C (Вторая голова)</b>
+Дальнобойная самонаводящаяся атака.
+При столкновении с врагом или поверхностью взрывается, создавая торнадо из спектрального пламени, которое разбрасывает горящие угли и наносит урон.
+<b>C (Третья голова)</b>
+Появляется над пользователем, притягивает врагов, поглощая энергию души, после чего взрывается мощной вспышкой спектрального огня.
+После использования начинается <span class="highlight-cooldown">22-секундная перезарядка</span>.
+<span class="highlight-passive-ef"><b>  Пассивный эффект C  </b></span>
+После использования всех трёх голов пользователь входит в состояние синей ауры.
+В этом состоянии его M1 становится серией ударов на средней дистанции с короткими телепортациями при каждом клике.
+Каждый удар накладывает эффект горения.
+Серия имеет перезарядку 1 секунду.
+<span class="highlight-cooldown">Эффект длится 15 секунд</span>.`
+            }, {
+                image: 'image8.png',
+                badge: 'Chimera',
+                text: `<b>C (Удержание)</b>
+Удерживайте C 1 секунду, чтобы потратить 1 полную шкалу и превратиться в Цербера Спектрального Пламени на 8 секунд.
+Во время трансформации:
+Получаете новую M1.
+Можно использовать только C.
+M1
+Рывок на среднюю дистанцию (<span class="highlight-cooldown">перезарядка 2 секунды<span>).
+Сковывает противников цепями на 1 секунду, наносит урон огнём и может поражать сразу несколько целей.
+<b>C (Повторное применение) (Удержание)</b>
+Можно зарядить способность до 3 уровней (есть визуальный и звуковой индикатор):
+1 заряд → выпускает 1 голову.
+2 заряда → одновременно выпускает 2 головы.
+3 заряда → одновременно выпускает 3 головы.
+При попадании:
+Открывается Адский портал.
+Руки душ затягивают противников внутрь.
+Вспышка пламени длится 2 секунды.
+Чем больше голов попало в одну точку, тем:
+больше становится портал;
+больше область огня;
+сильнее притягивание.
+(Эффекты не складываются с другими уровнями заряда.)
+Использование всех трёх голов или окончание 8 секунд трансформации завершает трансформацию.
+<span class="highlight-cooldown">После этого начинается 20-секундная перезарядка</span>.
+Стоимость улучшения
+<span class="highlight-c">1 × Осколок Стража Неба</span>
+<span class="highlight-frag">₣ 7000</span>`
+            }, {
+                image: 'image9.png',
+                badge: 'Chimera',
+                text: `<b>V:</b>
+Чтобы активировать форму Химеры, у пользователя должно быть 3 полные шкалы (максимум).
+Если шкала заполнена не до конца, трансформацию нельзя активировать.
+После трансформации шкала постепенно уменьшается со временем, длительность — до 30 секунд.
+После деактивации формы у V перезарядка <span class="highlight-cooldown">5 секунд</span>.
+
+Пассивные эффекты (во время трансформации)
++85% скорости передвижения
+
+Увеличенная дальность рывка
+
+Более высокие прыжки в воздухе
+
++10% защиты
+
+Визуально шкала трансформации постепенно уменьшается: половина полной шкалы исчезает каждые 10 секунд, показывая ход времени.
+
+Способности в форме Химеры
+Во время трансформации пользователь получает новые навыки:
+
+Z
+
+X
+
+C
+
+F
+
+V (нажмите снова, чтобы деактивировать форму вручную)
+
+Механика продления длительности
+<b>Каждый навык, который успешно поражает хотя бы одного врага, восстанавливает +4 секунды к оставшемуся времени трансформации.
+</b>
+Попадание по нескольким врагам не даёт дополнительного времени.
+
+Форма заканчивается, когда:
+истекают 30 секунд, или
+
+пользователь отменяет её вручную.`
+            }, {
+                image: 'image10.png',
+                badge: 'Chimera',
+                text: `<b>Z (Мифический рывок)</b>:
+Тройной зигзагообразный телепорт.
+Если на пути оказывается враг, Химера и Цербер выпускают огненный взрыв, который отбрасывает цель прочь.
+<span class="highlight-cooldown">Перезарядка: 12 секунд.</span>
+<b>C (Адское низвержение)</b>:
+Пользователь совершает высокий прыжок вверх, затем обрушивается вниз.
+При ударе:
+Пламя Химеры и призрачный огонь Цербера распространяются по земле.
+Огонь остаётся на 10 секунд.
+Наносит урон врагам внутри области.
+Пользователь испускает искры вперёд, распространяя пламя Химеры и призрачное пламя во все стороны при ударе.
+Это главный навык контроля зоны в этой форме.
+<span class="highlight-cooldown">Перезарядка: 15 секунд.</span>
+<b>F (Адский циклон)</b>:
+Пользователь кружится с расправленными крыльями, охваченными пламенем Химеры и призрачным огнём.
+Враги, поражённые спереди, могут быть пронзены рогом и закручены вместе с пользователем, получая постоянный урон огнём.
+<span class="highlight-cooldown">Перезарядка: 6 секунд.</span>
+<b>H (Змеиный взгляд)</b>:
+Треугольная атака по направлению взгляда перед пользователем.
+При попадании врага кусают три змеи, нанося высокий урон и вызывая тошноту на 5 секунд.
+Медленная подготовка, легко уклониться при предвидении.
+<span class="highlight-cooldown">Перезарядка: 7 секунд.</span>
+<b>Q (Blazing Trail)</b>:
+Рывок, оставляющий за собой призрачное и химерное пламя, наносящее урон ближайшим врагам.`
+            }]
+        }, {
+            name: 'Forest',
+            slides: [{
+                image: 'image12.png',
+                badge: 'Forest',
+                text: ``
+            }, {
+                image: 'image13.png',
+                badge: 'Forest',
+                text: ``
+            }, {
+                image: 'image14.png',
+                badge: 'Forest',
+                text: ``
+            }]
+        }, {
+            name: 'Program',
+            slides: [{
+                image: 'image16.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image24.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image21.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image18.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image19.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image23.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image22.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image20.png',
+                badge: 'Program',
+                text: ``
+            }, {
+                image: 'image17.png',
+                badge: 'Program',
+                text: ``
+            }]
+        }];
+
+        // ============================================
+        //  СОСТОЯНИЕ
+        // ============================================
+        let currentCategoryIndex = 0;
+        let currentSlideIndex = 0;
+        let slidesData = [];
+        let swiperInstance = null;
+
+        // DOM
+        const homePage = document.getElementById('homePage');
+        const categoryPage = document.getElementById('categoryPage');
+        const categoryTitle = document.getElementById('categoryTitle');
+        const backHomeBtn = document.getElementById('backHomeBtn');
+        const swiperWrapper = document.getElementById('swiperWrapper');
+        const textContent = document.getElementById('textContent');
+
+        // ============================================
+        //  ФУНКЦИИ
+        // ============================================
+
+        function initSwiper() {
+            if (swiperInstance) {
+                swiperInstance.destroy(true, true);
+            }
+
+            swiperInstance = new Swiper('#imageSwiper', {
+                loop: false,
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                autoHeight: true,
+                on: {
+                    slideChange: function () {
+                        currentSlideIndex = this.activeIndex;
+                        updateText();
+                    }
+                }
+            });
+        }
+
+        function renderSwiperSlides() {
+            swiperWrapper.innerHTML = '';
+            slidesData.forEach((slide) => {
+                const div = document.createElement('div');
+                div.className = 'swiper-slide';
+                div.innerHTML = `
+                        <img src="${slide.image}" alt="${slide.badge}" class="slide-img" loading="lazy" />
+                        <span class="slide-badge">${slide.badge}</span>
+                    `;
+                swiperWrapper.appendChild(div);
+            });
+
+            initSwiper();
+            if (swiperInstance) {
+                swiperInstance.slideTo(currentSlideIndex, 0);
+            }
+        }
+
+        function updateText() {
+            const slide = slidesData[currentSlideIndex];
+            // Просто вставляем текст КАК ЕСТЬ — с тэгами!
+            textContent.innerHTML = `
+                    <h2>${slide.badge}</h2>
+                    <p>${slide.text}</p>
+                `;
+            const scrollContainer = document.getElementById('textScrollContainer');
+            if (scrollContainer) {
+                scrollContainer.scrollTop = 0;
+            }
+        }
+
+        function goToCategory(index) {
+            currentCategoryIndex = index;
+            const category = categories[index];
+            slidesData = category.slides;
+            currentSlideIndex = 0;
+
+            categoryTitle.innerHTML = `<i class="fas ${category.icon}"></i> ${category.name}`;
+
+            renderSwiperSlides();
+            updateText();
+
+            homePage.classList.remove('active');
+            categoryPage.classList.add('active');
+
+            setTimeout(() => {
+                if (swiperInstance) {
+                    swiperInstance.update();
+                }
+            }, 100);
+        }
+
+        function goHome() {
+            categoryPage.classList.remove('active');
+            homePage.classList.add('active');
+
+            if (swiperInstance) {
+                swiperInstance.destroy(true, true);
+                swiperInstance = null;
+            }
+        }
+
+        // ============================================
+        //  ОБРАБОТЧИКИ
+        // ============================================
+
+        document.querySelectorAll('.btn-category').forEach(btn => {
+            btn.addEventListener('click', () => {
+                goToCategory(parseInt(btn.dataset.category, 10));
+            });
+        });
+
+        backHomeBtn.addEventListener('click', goHome);
+
+        // ============================================
+        //  СТАРТ
+        // ============================================
+        homePage.classList.add('active');
+        categoryPage.classList.remove('active');
+    </script>
+
+</body>
+
+</html>
