@@ -788,7 +788,7 @@ Outer Zone
 Получаете новую M1.
 Можно использовать только C.
 M1
-Рывок на среднюю дистанцию (<span class="highlight-cooldown">перезарядка 2 секунды<span>).
+Рывок на среднюю дистанцию (<span class="highlight-cooldown">перезарядка 2 секунды</span>).
 Сковывает противников цепями на 1 секунду, наносит урон огнём и может поражать сразу несколько целей.
 <b>C (Повторное применение) (Удержание)</b>
 Можно зарядить способность до 3 уровней (есть визуальный и звуковой индикатор):
@@ -987,7 +987,6 @@ V (нажмите снова, чтобы деактивировать форму
                 div.className = 'swiper-slide';
                 div.innerHTML = `
                         <img src="${slide.image}" alt="${slide.badge}" class="slide-img" loading="lazy" />
-                        <span class="slide-badge">${slide.badge}</span>
                     `;
                 swiperWrapper.appendChild(div);
             });
@@ -1002,7 +1001,6 @@ V (нажмите снова, чтобы деактивировать форму
             const slide = slidesData[currentSlideIndex];
             // Просто вставляем текст КАК ЕСТЬ — с тэгами!
             textContent.innerHTML = `
-                    <h2>${slide.badge}</h2>
                     <p>${slide.text}</p>
                 `;
             const scrollContainer = document.getElementById('textScrollContainer');
